@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بورتفوليو | يزيد العمرو</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #212529;
+            --card-bg: #ffffff;
+            --accent-color: #343a40;
+            --nav-bg: rgba(108, 117, 125, 0.95);
+            --border-color: #e9ecef;
+            --secondary-text: #6c757d;
+            --input-bg: #f1f3f5;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #f8f9fa;
+            --card-bg: #1e1e1e;
+            --accent-color: #e9ecef;
+            --nav-bg: rgba(52, 58, 64, 0.95); 
+            --border-color: #2d2d2d;
+            --secondary-text: #adb5bd;
+            --input-bg: #2d2d2d;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        body { background-color: var(--bg-color); color: var(--text-color); overflow-x: hidden; }
+        html { scroll-behavior: smooth; }
+
+        nav {
+            position: fixed; top: 15px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 1100px;
+            background: var(--nav-bg);
+            padding: 12px 25px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 9999; border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .nav-links a {
+            margin: 0 15px; text-decoration: none;
+            color: white; font-weight: 600; font-size: 0.95rem;
+        }
+
+        .controls { display: flex; gap: 12px; }
+
+        .control-btn {
+            background: rgba(255,255,255,0.15); border: none;
+            width: 42px; height: 42px; border-radius: 50%;
+            cursor: pointer; color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 0.85rem;
+        }
+
+        .control-btn:hover { background: rgba(255,255,255,0.3); transform: scale(1.1); }
+
+        section { padding: 140px 8% 80px; min-height: 100vh; }
+        .container { max-width: 1100px; margin: 0 auto; text-align: center; }
+
+        /* تعديل الصورة لتكون دائرية تماماً */
+        .profile-img {
+            width: 200px; height: 200px; border-radius: 50%;
+            object-fit: cover; border: 6px solid var(--card-bg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .skills-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px; margin-top: 50px;
+        }
+
+        .skill-card {
+            background: var(--card-bg); padding: 40px 20px;
+            border-radius: 30px; border: 1px solid var(--border-color);
+        }
+
+        .portfolio-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px; margin-top: 50px;
+        }
+
+        .work-card {
+            background: var(--card-bg); border-radius: 30px;
+            overflow: hidden; border: 1px solid var(--border-color);
+            text-align: right;
+        }
+        [lang="en"] .work-card { text-align: left; }
+
+        .work-card img { width: 100%; height: 220px; object-fit: cover; transition: 0.5s; }
+        .work-card:hover img { transform: scale(1.08); }
+        .work-content { padding: 25px; }
+
+        .rating-box {
+            background: var(--card-bg); padding: 50px 30px;
+            border-radius: 40px; border: 1px solid var(--border-color);
+            max-width: 600px; margin: 0 auto;
+        }
+
+        .stars i { font-size: 2.8rem; color: #ddd; cursor: pointer; margin: 0 8px; }
+        .stars i.active { color: #f1c40f; }
+
+        .review-form {
+            display: none; margin-top: 30px; text-align: right;
+        }
+        [lang="en"] .review-form { text-align: left; }
+
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+        
+        .review-form input, .review-form textarea {
+            width: 100%; padding: 12px 15px; border-radius: 12px;
+            border: 1px solid var(--border-color); background: var(--input-bg);
+            color: var(--text-color); font-size: 1rem; outline: none;
+        }
+
+        .submit-btn {
+            background: var(--accent-color); color: var(--bg-color);
+            border: none; padding: 12px 30px; border-radius: 12px;
+            cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px;
+        }
+
+        .comments-display {
+            margin-top: 40px; text-align: right; border-top: 1px solid var(--border-color);
+            padding-top: 30px;
+        }
+        [lang="en"] .comments-display { text-align: left; }
+
+        .comment-item {
+            background: var(--card-bg); padding: 20px; border-radius: 20px;
+            margin-bottom: 15px; border: 1px solid var(--border-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .socials { margin-top: 30px; }
+        .socials a { font-size: 1.8rem; margin: 0 15px; color: var(--text-color); opacity: 0.7; }
+
+        [lang="en"] { direction: ltr; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            section { padding-top: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+            <a href="#skills" data-ar="مهاراتي" data-en="Skills">مهاراتي</a>
+            <a href="#works" data-ar="أعمالي" data-en="Works">أعمالي</a>
+            <a href="#rating" data-ar="التقييم" data-en="Rating">التقييم</a>
+        </div>
+        <div class="controls">
+            <button class="control-btn" onclick="toggleLanguage()" id="lang-btn">EN</button>
+            <button class="control-btn" onclick="toggleTheme()">
+                <i id="theme-icon" class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div class="container">
+            <img src="https://i.postimg.cc/wv0qC7Wc/lqtt-shasht-2025-12-28-210323.png" alt="يزيد" class="profile-img">
+            <h1 data-ar="يزيد بن سليمان العمرو" data-en="Yazeed Sulaiman Al-Amro">يزيد بن سليمان العمرو</h1>
+            <h3 style="color:var(--secondary-text); margin: 20px 0; font-weight: 500;" 
+                data-ar="طالب للعلم في ثانوية الشيخ محمد بن إبراهيم الخضير" 
+                data-en="Student at Sheikh Mohammed bin Ibrahim Al-Khudair High School">
+                طالب للعلم في ثانوية الشيخ محمد بن إبراهيم الخضير
+            </h3>
+            <div class="socials">
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" style="background: rgba(0,0,0,0.02)">
+        <div class="container">
+            <h2 data-ar="الخبرات التقنية" data-en="Technical Skills">الخبرات التقنية</h2>
+            <div class="skills-grid">
+                <div class="skill-card"><i class="fas fa-laptop-code fa-3x"></i><h3 style="margin-top:20px">HTML & CSS</h3></div>
+                <div class="skill-card"><i class="fab fa-python fa-3x"></i><h3 style="margin-top:20px">Python</h3></div>
+                <div class="skill-card"><i class="fab fa-js fa-3x"></i><h3 style="margin-top:20px">Javascript</h3></div>
+                <div class="skill-card"><i class="fas fa-robot fa-3x"></i><h3 style="margin-top:20px">AI & C++</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="works">
+        <div class="container">
+            <h2 data-ar="معرض أعمالي 2025" data-en="My Portfolio 2025">معرض أعمالي 2025</h2>
+            <div class="portfolio-grid">
+                <div class="work-card">
+                    <img src="https://stimg.cc/3rVNYC6q/lqtt-shasht-2025-12-25-232958.png">
+                    <div class="work-content">
+                        <h3 data-ar="مشروع أجيال الحاسب" data-en="Computer Generations">مشروع أجيال الحاسب</h3>
+                        <p data-ar="شرح تفصيلي لتطور الحاسب عبر الأجيال." data-en="Detailed evolution of computers.">شرح تفصيلي لتطور الحاسب عبر الأجيال.</p>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <img src="https://stimg.cc/sXwND7kM/lqtt-shasht-2025-12-25-171717.png">
+                    <div class="work-content">
+                        <h3 data-ar="الخريطة الذهنية" data-en="Mind Map">الخريطة الذهنية</h3>
+                        <p data-ar="تبسيط مكونات الحاسب الأساسية." data-en="Simplifying computer components.">تبسيط مكونات الحاسب الأساسية.</p>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <img src="https://i.postimg.cc/kMp6Dd6q/lqtt-shasht-2025-12-25-232820.png">
+                    <div class="work-content">
+                        <h3 data-ar="مشروع HTML برمجة" data-en="HTML Project">مشروع HTML برمجة</h3>
+                        <p data-ar="تطبيق عملي للمواد الدراسية." data-en="Practical academic application.">تطبيق عملي للمواد الدراسية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rating">
+        <div class="container">
+            <div class="rating-box">
+                <h2 data-ar="قيم التجربة" data-en="Rate Experience">قيم التجربة</h2>
+                <div class="stars" id="stars">
+                    <i class="fas fa-star" data-value="1"></i>
+                    <i class="fas fa-star" data-value="2"></i>
+                    <i class="fas fa-star" data-value="3"></i>
+                    <i class="fas fa-star" data-value="4"></i>
+                    <i class="fas fa-star" data-value="5"></i>
+                </div>
+                <p id="feedback" style="margin-top:15px; font-weight:bold;"></p>
+
+                <div class="review-form" id="review-form">
+                    <div class="input-group">
+                        <label data-ar="الاسم الثنائي:" data-en="Full Name:">الاسم الثنائي:</label>
+                        <input type="text" id="user-name" data-ar-placeholder="اكتب اسمك هنا" data-en-placeholder="Type your name" placeholder="اكتب اسمك هنا">
+                    </div>
+                    <div class="input-group">
+                        <label data-ar="رأيك عن الموقع:" data-en="Your Feedback:">رأيك عن الموقع:</label>
+                        <textarea id="user-comment" maxlength="180" rows="3" data-ar-placeholder="اكتب رأيك هنا..." data-en-placeholder="Type your review..."></textarea>
+                        <div class="char-count" style="font-size: 0.8rem; opacity: 0.6; margin-top: 5px;">
+                            <span id="char-num">180</span> <span data-ar="حرف متبقي" data-en="chars left">حرف متبقي</span>
+                        </div>
+                    </div>
+                    <button class="submit-btn" onclick="submitReview()" data-ar="إرسال التعليق" data-en="Submit Review">إرسال التعليق</button>
+                </div>
+
+                <div class="comments-display" id="comments-list">
+                    <h3 data-ar="آراء الزوار" data-en="Visitors Reviews" style="margin-bottom: 20px;">آراء الزوار</h3>
+                    <div id="comments-container"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentLang = 'ar';
+        let selectedStars = 0;
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('lang-btn').innerText = currentLang === 'ar' ? 'EN' : 'AR';
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = el.getAttribute(`data-${currentLang}-placeholder`);
+                } else {
+                    el.innerText = el.getAttribute(`data-${currentLang}`);
+                }
+            });
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('theme-icon');
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                icon.className = 'fas fa-moon';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                icon.className = 'fas fa-sun';
+            }
+        }
+
+        const stars = document.querySelectorAll('#stars i');
+        const reviewForm = document.getElementById('review-form');
+        const commentArea = document.getElementById('user-comment');
+        const charNum = document.getElementById('char-num');
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                selectedStars = star.getAttribute('data-value');
+                stars.forEach(s => s.classList.toggle('active', s.getAttribute('data-value') <= selectedStars));
+                reviewForm.style.display = 'block';
+                const feedbackText = document.getElementById('feedback');
+                if(currentLang === 'ar') {
+                    feedbackText.innerText = selectedStars > 3 ? "شكراً لتقييمك!" : "سوف نعمل على الأخطاء!";
+                    feedbackText.style.color = selectedStars > 3 ? "#00c853" : "#ff4d4d";
+                } else {
+                    feedbackText.innerText = selectedStars > 3 ? "Thanks!" : "We will improve!";
+                    feedbackText.style.color = selectedStars > 3 ? "#00c853" : "#ff4d4d";
+                }
+            });
+        });
+
+        commentArea.addEventListener('input', () => {
+            charNum.innerText = 180 - commentArea.value.length;
+        });
+
+        function submitReview() {
+            const name = document.getElementById('user-name').value;
+            const comment = document.getElementById('user-comment').value;
+
+            if(name.trim() === "" || comment.trim() === "") {
+                alert(currentLang === 'ar' ? "يرجى ملء جميع الخانات" : "Please fill all fields");
+                return;
+            }
+
+            const container = document.getElementById('comments-container');
+            const div = document.createElement('div');
+            div.className = 'comment-item';
+            
+            let starsHtml = "";
+            for(let i=0; i<selectedStars; i++) starsHtml += "⭐";
+
+            div.innerHTML = `
+                <div style="font-weight: bold; margin-bottom: 5px;">${name} <span style="font-size: 0.8rem;">${starsHtml}</span></div>
+                <div style="font-size: 0.95rem; opacity: 0.9;">${comment}</div>
+            `;
+
+            container.prepend(div);
+            document.getElementById('user-name').value = "";
+            document.getElementById('user-comment').value = "";
+            charNum.innerText = "180";
+        }
+    </script>
+</body>
+</html>
